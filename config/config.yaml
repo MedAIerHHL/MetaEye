@@ -1,0 +1,50 @@
+# Main configuration file for exp_miccai
+
+# Default sub-configs to use
+defaults:
+  - model: cyclegan  # Default model is autoencoder
+  - data: PD_data  # Load data config based on task name
+  - trainer: cyclegan  # Default trainer configuration
+  - _self_  # For config overrides from command line
+
+# Mode setting
+mode: train
+mixed_precision: "no"  # Use mixed precision training
+# Global configuration
+task_name: PD
+debug: ''
+exp_name: ${debug}${task_name}_${model.name}/${model.name}_${now:%Y%m%d_%H%M}  # Experiment name with timestamp
+save_result_dir: "output"
+manual_seed: 42
+# gpu_ids: 
+# device: 
+dim: 3
+dims: 3
+
+# Hydra configuration
+hydra:
+  run:
+    dir: ${save_result_dir}/${exp_name}
+  sweep:
+    dir: ${save_result_dir}/${exp_name}/multirun
+    subdir: ${hydra.job.num}
+  job:
+    chdir: false  # Don't change working directory
+  job_logging:
+    version: 1
+    formatters:
+      simple:
+        format: '[%(asctime)s][%(levelname)s] %(message)s'
+        datefmt: '%Y-%m-%d %H:%M:%S'
+    handlers:
+      console:
+        class: logging.StreamHandler
+        formatter: simple
+        stream: ext://sys.stdout
+      file:
+        class: logging.FileHandler
+        formatter: simple
+        filename: ${hydra.run.dir}/${model.name}_${mode}_${now:%Y%m%d_%H%M}.log
+    root:
+      level: INFO
+      # handlers: [console, file] 

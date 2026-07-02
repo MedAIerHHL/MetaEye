@@ -1,0 +1,22 @@
+# AD data configuration
+
+defaults:
+  - _base_data
+
+# AD-specific data path configuration
+data_dir_A: data/ADNI
+data_A_file: data/ADNI/DataFile/fdg-nc.csv
+img_A_path_column: "FDG_path"
+data_dir_B: data/ADNI
+data_B_file: data/ADNI/DataFile/av45-nc.csv
+img_B_path_column: "AV45_path"
+
+# Training data configuration
+train:
+  data_dir_A: ${data.data_dir_A}
+  data_A_file: ${data.data_A_file}
+  img_A_path_column: ${data.img_A_path_column}
+  data_dir_B: ${data.data_dir_B}
+  data_B_file: ${data.data_B_file}
+  img_B_path_column: ${data.img_B_path_column}
+  is_paired: "unpaired"

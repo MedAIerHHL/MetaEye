@@ -1,0 +1,22 @@
+# PD data configuration
+
+defaults:
+  - _base_data
+
+# PD-specific data path configuration
+data_dir_A: data/PET_FDG_CFT
+data_A_file: data/PET_FDG_CFT/DataFile/NC_unpaired_FDG.csv
+img_A_path_column: "FDG_path"
+data_dir_B: data/PET_FDG_CFT
+data_B_file: data/PET_FDG_CFT/DataFile/NC_unpaired_DAT.csv
+img_B_path_column: "CFT_path"
+
+# Training data configuration
+train:
+  data_dir_A: ${data.data_dir_A}
+  data_A_file: ${data.data_A_file}
+  img_A_path_column: ${data.img_A_path_column}
+  data_dir_B: ${data.data_dir_B}
+  data_B_file: ${data.data_B_file}
+  img_B_path_column: ${data.img_B_path_column}
+  is_paired: "unpaired"

@@ -1,0 +1,26 @@
+# GANomaly trainer configuration
+
+# Inherit from base trainer
+defaults:
+  - base_trainer
+
+type: ganomaly
+
+# Loss parameters
+loss:
+  rec_type: 'l1'  # Reconstruction loss type [l1 | l2]
+  lambda_rec: 50.0  # Weight for reconstruction loss
+  lambda_adv: 1.0  # Weight for adversarial loss
+  lambda_enc: 1.0  # Weight for latent space consistency loss
+  gan_mode: 'hinge'  # GAN loss mode [vanilla | lsgan | wgangp | hinge]
+  enc_type: 'l2'  # Encoder loss type [l1 | l2]
+  
+  # AMS-related loss parameters (disabled by default)
+  con_bottleneck_type: 'l1'  # Contrastive bottleneck loss type [l1 | l2]
+  lambda_con_bottleneck: 0.0  # Weight for contrastive bottleneck loss
+  con_rec_type: 'l1'  # Contrastive reconstruction loss type [l1 | l2]
+  lambda_con_rec: 0.0  # Weight for contrastive reconstruction loss
+  sup_type: 'l1'  # Supervised loss type [l1 | l2]
+  lambda_sup: 0.0  # Weight for supervised loss
+  anomaly_rec_type: 'l1'  # Anomaly reconstruction loss type [l1 | l2]
+  lambda_anomaly_rec: 0.0  # Weight for anomaly reconstruction loss

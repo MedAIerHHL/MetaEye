@@ -1,0 +1,41 @@
+# Base data configuration
+
+# Dataset type: single_modality or cross_modality
+dataset_type: "cross_modality"
+
+# Common data configuration
+dim: ${dim}
+image_size: null
+resize_mode: interpolate
+is_paired: "unpaired"
+batch_size: 4
+num_workers: 0
+use_anomaly: false
+anomaly_prob: 0
+normalize: true
+
+# Anomaly generation configuration
+anomaly:
+  type: "perlin"
+  params:
+    foreground_mask_percentage: 50
+    noise_type: 'poisson'
+    sample_rate: 4
+    intensity: 10
+    perlin_scale: 0.03
+    octaves: 6
+    persistence: 0.5
+    lacunarity: 1.9
+    perlin_mask_percentage_range: [90, 98]
+    random_rotation: true
+    transparency_range: [0, 1]
+
+# Training data configuration
+train:
+  image_size: ${data.image_size}
+  resize_mode: ${data.resize_mode}
+  normalize: ${data.normalize}
+  batch_size: 4
+  num_workers: 8
+  use_anomaly: true
+  anomaly_prob: 1

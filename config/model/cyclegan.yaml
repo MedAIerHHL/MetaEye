@@ -1,0 +1,29 @@
+# CycleGAN model configuration
+
+name: &model_name cyclegan
+# type: cyclegan  # Model type identifier
+
+# Model architecture parameters
+dims: ${dims}
+in_channels: 1  # Input channels
+out_channels: 1  # Output channels
+num_res_blocks: 2  # Number of residual blocks
+g_channel_mult: [16, 32, 64, 64]  # Channel multipliers for different layers [16, 32, 64, 64]
+d_channel_mult: [16, 32, 64, 128]  # Channel multipliers for different layers [16, 32, 64, 64]
+norm_type: instance  # Normalization type [batch | instance | layer]
+act_type: leaky_relu  # Activation type [relu | leaky_relu | gelu]
+use_spectral_norm: true  # Whether to use spectral normalization
+output_activation: tanh  # Output activation function [tanh | sigmoid | None]
+gan_mode: hinge  # GAN mode [vanilla | lsgan | hinge]
+ams_D: false  # Whether to use Anomaly-aware Multi-Scale Discriminator (AMS-D)
+
+# Model initialization
+init_type: xavier  # Initialization method [normal | kaiming | xavier | orthogonal]
+init_gain: 0.2  # Initialization gain
+spectral_norm: true  # Whether to use spectral normalization
+
+# 池大小 (Pool size for fake images buffer)
+pool_size: 0
+
+# Pretrained model paths
+resume_checkpoint: # /public_bme2/bme-wangqian2/huanghl2023/2023_Parkinsonism_FDG_CFT/exp_Parkinsonism/exp_miccai/output/AD_cyclegan_ams/cyclegan_ams_20250420_0035/checkpoints/cyclegan_ams_epoch_2600.pth  # Path to checkpoint to resume from 

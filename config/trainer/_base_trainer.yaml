@@ -1,0 +1,35 @@
+# Base trainer configuration
+
+type: base  # Trainer type
+
+# Training parameters
+max_epoch: 10000  # Maximum number of epochs
+max_iter: null  # Maximum number of iterations
+log_freq_iter: null
+save_freq_iter: null
+save_freq_epoch: null
+
+loss:
+  rec_type: 'l1'  # Reconstruction loss type [l1 | l2]
+  lambda_rec: 10.0  # Weight for reconstruction loss
+  con_bottleneck_type: 'l1'  # Contrastive bottleneck loss type [l1 | l2]
+  lambda_con_bottleneck: 0  # Weight for contrastive bottleneck loss
+  con_rec_type: 'l1'  # Contrastive reconstruction loss type [l1 | l2]
+  lambda_con_rec: 0  # Weight for contrastive reconstruction loss
+  sup_type: 'l1'  # Supervised loss type [l1 | l2]
+  lambda_sup: 0  # Weight for supervised loss
+  anomaly_rec_type: 'l1'  # Anomaly reconstruction loss type [l1 | l2]
+  lambda_anomaly_rec: 0  # Weight for anomaly reconstruction loss
+
+optimizer:
+  type: 'adam'
+  beta1: 0.5
+  beta2: 0.999
+  lr: 0.0002
+  scheduler:
+    type: 'constant'
+    warmup_epochs: 10
+    warmup_factor: 0.1
+    min_lr: 0.0000001
+    decay_epochs: 100
+    decay_factor: 0.0

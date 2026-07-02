@@ -1,0 +1,21 @@
+# VAE trainer configuration
+
+# Inherit from base trainer
+defaults:
+  - base_trainer
+
+type: vae
+
+# Loss parameters
+loss:
+  rec_type: 'l1'  # Reconstruction loss type [l1 | l2]
+  lambda_rec: 10.0  # Weight for reconstruction loss
+  lambda_kl: 0.005 # Weight for KL-divergence loss
+  con_bottleneck_type: 'l1'  # VAE bottleneck loss is KL divergence
+  lambda_con_bottleneck: 0  # Weight for contrastive bottleneck loss
+  con_rec_type: 'l1'  # Contrastive reconstruction loss type [l1 | l2]
+  lambda_con_rec: 0  # Weight for contrastive reconstruction loss
+  sup_type: 'l1'  # Supervised loss type [l1 | l2]
+  lambda_sup: 0  # Weight for supervised loss
+  anomaly_rec_type: 'l1'  # Anomaly reconstruction loss type [l1 | l2]
+  lambda_anomaly_rec: 0  # Weight for anomaly reconstruction loss

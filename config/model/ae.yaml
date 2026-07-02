@@ -1,0 +1,21 @@
+# Autoencoder model configuration
+
+name: ae
+
+# Model architecture parameters
+dims: ${dims}
+in_channels: 1  # Input channels
+out_channels: 1  # Output channels
+channel_mult: [16, 32, 64, 64]  # Channel multipliers for different layers
+norm_type: instance  # Normalization type [batch | instance | none]
+act_type: leaky_relu  # Activation function [relu | leakyrelu | selu | tanh | sigmoid]
+use_spectral_norm: true  # Whether to use spectral normalization
+output_activation: tanh  # Final activation function [relu | leakyrelu | selu | tanh | sigmoid | none]
+num_res_blocks: 2  # Number of residual blocks per level
+
+# Model initialization
+init_type: xavier  # Initialization method [normal | kaiming | xavier | orthogonal]
+init_gain: 0.2  # Initialization gain
+
+# Checkpointing
+resume_checkpoint: null 

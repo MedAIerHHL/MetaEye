@@ -1,0 +1,21 @@
+# GANomaly model configuration
+name: ganomaly
+
+# Model architecture parameters
+dims: ${dims}
+in_channels: 1
+out_channels: 1
+channel_mult: [16, 32, 64, 64]
+num_res_blocks: 2
+norm_type: 'instance'
+act_type: 'leaky_relu'
+use_spectral_norm: true
+output_activation: 'tanh'
+n_disc_layers: 3
+
+# Model initialization
+init_type: 'kaiming'
+init_gain: 0.02 
+
+# 检查点恢复
+resume_checkpoint: null

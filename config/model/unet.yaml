@@ -1,0 +1,21 @@
+# UNet模型配置
+
+name: unet
+
+# 模型架构参数
+dims: ${dims}
+in_channels: 1  # 输入通道数
+out_channels: 1  # 输出通道数
+channel_mult: [16, 32, 64, 64]  # 不同层的通道乘数
+norm_type: instance  # 归一化类型 [batch | instance | none]
+act_type: leaky_relu  # 激活函数 [relu | leakyrelu | selu | tanh | sigmoid]
+use_spectral_norm: true  # 是否使用谱归一化
+output_activation: tanh  # 最终激活函数 [relu | leakyrelu | selu | tanh | sigmoid | none]
+num_res_blocks: 2  # 每个级别的残差块数量
+
+# 模型初始化
+init_type: xavier  # 初始化方法 [normal | kaiming | xavier | orthogonal]
+init_gain: 0.2  # 初始化增益
+
+# 检查点恢复
+resume_checkpoint: null

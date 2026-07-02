@@ -1,0 +1,21 @@
+# CycleGAN trainer configuration
+
+defaults:
+  - _base_trainer
+
+type: cyclegan
+
+optimizer:
+  g_update_freq: 1
+  g_lr: 0.0002
+  d_update_freq: 1
+  d_lr: 0.0002
+
+loss:
+  lambda_A: 10.0  # Weight for cycle consistency loss A
+  lambda_B: 10.0  # Weight for cycle consistency loss B
+  lambda_identity: 0.05  # Weight for identity loss
+  lambda_translation: 0.0  # Optional reconstruction loss weight
+  lambda_gan: 1.0  # Weight for adversarial loss
+  constraint_ABA: false  # Whether to enable ABA constraint
+  constraint_BAB: false  # Whether to enable BAB constraint

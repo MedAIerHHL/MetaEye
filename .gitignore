@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+output/
+.log/
+*.log
+.DS_Store
+*.pth
+*.ckpt
+checkpoints/
+tensorboard/

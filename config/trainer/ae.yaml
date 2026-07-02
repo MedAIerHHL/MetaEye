@@ -1,0 +1,7 @@
+# Autoencoder trainer configuration
+
+# Inherit from base trainer
+defaults:
+  - base_trainer
+
+type: ae

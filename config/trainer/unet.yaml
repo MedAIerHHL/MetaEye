@@ -1,0 +1,7 @@
+# UNet训练器配置
+
+# 继承基础训练器
+defaults:
+  - base_trainer
+
+type: unet
